@@ -46,7 +46,7 @@ The work was planned as **two one-week sprints**, tracked on a board with the co
 
 **Retrospective highlights.** Sprint 1 underestimated file-upload handling (validation plus path normalisation); the overrun was carried into planning rather than hidden. Sprint 2 review found two real defects — expired-token handling and hard-coded screenshot URLs — both fixed by making the frontend origin-agnostic.
 
-**Commit history.** The repository carries 14 meaningful commits, one per coherent slice (`docs:`, `feat(auth):`, `feat(api):`, `test:`, `ci:`, `feat(frontend):`, `feat(deploy):`), so the build order is readable.
+**Commit history.** The repository carries 13 meaningful commits, one per coherent slice (`docs:`, `feat(auth):`, `feat(api):`, `test:`, `ci:`, `feat(frontend):`, `feat(deploy):`), so the build order is readable.
 
 ---
 
@@ -221,6 +221,6 @@ A short walkthrough: sign in as the reporter → file a bug with a screenshot �
 | At least 10 unit tests | `backend/tests/test_api.py` — 10 tests, all passing |
 | CI workflow running tests on each push | `.github/workflows/tests.yml` |
 | README | `README.md` — setup, screenshots, API reference, demo script |
-| Git and GitHub, ≥10 meaningful commits, no passwords/keys | 14 commits at github.com/Rethika-2782/Bugtracker---ArchintX; `.env` and build output ignored |
+| Git and GitHub, ≥10 meaningful commits, no passwords/keys | 13 commits at github.com/Rethika-2782/Bugtracker---ArchintX; `.env` and build output ignored |
 | 2–3 minute demo video | `demo/bugtrack-demo.mp4` |
 | Live link (web/software submission) | https://bugtrack-ab9lyz.freebuff.site |
