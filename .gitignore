@@ -12,6 +12,9 @@ __pycache__/
 *.pyd
 .pytest_cache/
 
+# Wrangler local state (local D1/R2 emulation)
+.wrangler/
+
 # Local databases & uploads
 backend/uploads/*
 !backend/uploads/.gitkeep

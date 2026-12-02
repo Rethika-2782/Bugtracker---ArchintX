@@ -205,13 +205,13 @@ const BugDetailsPage = () => {
                 </h3>
                 <div className="mt-2 border border-gold/40 rounded-sm overflow-hidden bg-ivory/40 p-2">
                   <a
-                    href={`http://localhost:5000${bug.screenshot_path}`}
+                    href={bug.screenshot_path}
                     target="_blank"
                     rel="noreferrer"
                     className="block hover:opacity-90 transition"
                   >
                     <img
-                      src={`http://localhost:5000${bug.screenshot_path}`}
+                      src={bug.screenshot_path}
                       alt="Bug evidence screenshot"
                       className="max-h-96 w-auto object-contain rounded-sm mx-auto"
                     />

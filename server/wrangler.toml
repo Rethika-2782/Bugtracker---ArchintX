@@ -1,0 +1,20 @@
+name = "bugtrack-api"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# Local-only Wrangler config used to verify the Worker in workerd before deploying.
+# The hosted deployment is described by ../deploy.manifest.json.
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bugtrack-db"
+database_id = "00000000-0000-4000-8000-000000000001"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "bugtrack-uploads"

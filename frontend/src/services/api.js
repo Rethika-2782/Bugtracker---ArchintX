@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// Relative by default so the same build works behind the Vite dev proxy and on the deployed site.
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 const getHeaders = (isMultipart = false) => {
   const token = localStorage.getItem('bugtrack_token');

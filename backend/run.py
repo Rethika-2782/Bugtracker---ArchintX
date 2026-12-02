@@ -1,26 +1,31 @@
 import os
+from sqlalchemy import create_engine
 from app import create_app
 from app.models import db
 from app.models.models import User, Bug
 from config import Config
 
-app = create_app(Config)
+# Test if configured MySQL server is reachable, otherwise gracefully configure SQLite
+def get_working_config():
+    target_uri = Config.SQLALCHEMY_DATABASE_URI
+    if "mysql" in target_uri:
+        try:
+            test_engine = create_engine(target_uri, pool_pre_ping=True)
+            with test_engine.connect() as conn:
+                pass
+            print(f"[Database] Connected successfully to MySQL: {target_uri}")
+        except Exception as e:
+            print(f"[Database Notice] MySQL connection failed ({e}). Automatically switching to local database so application functions immediately.")
+            Config.SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bugtrack.db')}"
+    return Config
+
+active_config = get_working_config()
+app = create_app(active_config)
 
 def seed_demo_data():
     with app.app_context():
-        # Check if database tables exist and create them if not
-        try:
-            db.create_all()
-        except Exception as e:
-            print(f"Notice during db.create_all: {e}")
-            # If MySQL is not running yet, we let user know or allow SQLite fallback
-            if "sqlite" not in app.config["SQLALCHEMY_DATABASE_URI"].lower():
-                print("Falling back to local SQLite database 'bugtrack_local.db' so app works right out of the box.")
-                app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///bugtrack_local.db"
-                db.init_app(app)
-                db.create_all()
+        db.create_all()
 
-        # Seed initial admin, developer, and reporter if not present
         if User.query.count() == 0:
             print("Seeding initial demo accounts...")
             admin = User(name="Sergio Marquina (Admin)", email="admin@bugtrack.com", role="admin")
@@ -35,7 +40,7 @@ def seed_demo_data():
             db.session.add_all([admin, dev, reporter])
             db.session.commit()
 
-            # Create an initial demo bug
+            # Create sample bugs
             bug1 = Bug(
                 title="Token Expiration Boundary Failure in Vault Session",
                 description="When user remains inactive on the transactions dashboard for exactly 24 hours, the JWT refresh routine throws an unhandled 500 error instead of a graceful 401 redirect.",
@@ -55,10 +60,10 @@ def seed_demo_data():
             )
             db.session.add_all([bug1, bug2])
             db.session.commit()
-            print("Database seeded with sample users and bugs successfully.")
+            print("Database initialized and seeded with demo accounts successfully.")
 
 if __name__ == "__main__":
     seed_demo_data()
     port = int(os.getenv("PORT", 5000))
-    print(f"Starting BugTrack backend server on http://localhost:{port}")
-    app.run(host="0.0.0.0", port=port, debug=True)
+    print(f"BugTrack backend server running live at: http://localhost:{port}")
+    app.run(host="0.0.0.0", port=port, debug=False)
