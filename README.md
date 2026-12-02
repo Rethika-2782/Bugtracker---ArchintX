@@ -3,6 +3,10 @@
 > **A Premium Agile Bug Tracking & Quality Operations System**  
 > *Developed as an Individual Software Engineering Internship Project.*
 
+**Live demo:** https://bugtrack-ab9lyz.freebuff.site  
+**Repository:** https://github.com/Rethika-2782/Bugtracker---ArchintX  
+**Screenshots:** [`docs/screenshots/`](docs/screenshots) · **Sprint board:** [`docs/SPRINT_BOARD.md`](docs/SPRINT_BOARD.md) · **Submission report & demo video:** [`Rethika - BugTracker/`](Rethika%20-%20BugTracker)
+
 ---
 
 ## 1. Project Overview & Objectives
@@ -222,3 +226,33 @@ The CI workflow is configured at `.github/workflows/tests.yml`. On every `push` 
 > 4. **Assignment & Status Progression**: "The Admin assigns the ticket to a developer from the dashboard. The developer logs in, moves the ticket to 'In Progress', applies the fix, and marks it 'Resolved' while entering code resolution notes."
 > 5. **Closure & Dashboard**: "The Admin verifies the fix and transitions the status to 'Closed'. The main dashboard reflects live counts, severity breakdowns, and activity audit logs."
 > 6. **Testing & CI**: "The project includes 10 automated unit tests using Pytest and a GitHub Actions workflow that executes the test suite on every code push. Thank you!"
+
+---
+
+## 11. Screenshots
+
+| Login (role tabs + demo credentials) | Executive dashboard |
+| :-- | :-- |
+| ![](docs/screenshots/01-login.png) | ![](docs/screenshots/02-dashboard.png) |
+
+| Bug registry with filters | Ticket detail: evidence, discussion, workflow, history |
+| :-- | :-- |
+| ![](docs/screenshots/03-bugs-list.png) | ![](docs/screenshots/04-bug-detail.png) |
+
+| Report a defect | User management & role changes |
+| :-- | :-- |
+| ![](docs/screenshots/06-report-bug.png) | ![](docs/screenshots/05-users.png) |
+
+Full-size images are in [`docs/screenshots/`](docs/screenshots); the submission copy (report + demo video) is in `Rethika - BugTracker/`.
+
+---
+
+## 12. Public demo deployment
+
+The live demo at https://bugtrack-ab9lyz.freebuff.site is the same React build talking to the same REST contract, because the static host cannot run Python or MySQL. The API is implemented for Cloudflare Workers on **D1** (SQL) and **R2** (screenshot storage) from the compiled `frontend/dist`:
+
+- `server/index.js` — Worker implementation of the REST contract (auth, RBAC, bugs, assignment, workflow, comments, dashboard, uploads) with lazy schema creation and demo seeding.
+- `deploy.manifest.json` — deployment manifest (`entrypoint: index.js`, assets `frontend/dist`, SPA fallback).
+- `server/wrangler.toml` — local Wrangler configuration (local D1 `DB`, R2 `FILES`) used for pre-deployment testing in workerd.
+- The Flask + MySQL implementation in `backend/` remains the primary codebase and is what the Pytest suite and CI exercise.
+- The frontend calls the relative base `/api` (`VITE_API_URL` overrides it) and screenshot URLs are stored relatively, so one build works behind the Vite proxy and on the deployed origin.
