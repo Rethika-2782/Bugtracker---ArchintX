@@ -22,12 +22,10 @@ backend/uploads/*
 *.sqlite3
 
 # Environment files
-.env
-.env.local
 .env.*.local
 
 # IDE and OS
-.vscode/
 .idea/
 .DS_Store
 Thumbs.db
+config.bat
